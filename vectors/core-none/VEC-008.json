@@ -1,0 +1,50 @@
+{
+  "id": "VEC-008",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "Rejections",
+  "description": "Floats, exponents, -0, leading zeros, duplicate keys, lone surrogates, and trailing data are rejected, never repaired.",
+  "cases": [
+    {
+      "name": "float",
+      "input_json": "{\"x\":1.5}",
+      "expected_error": true
+    },
+    {
+      "name": "exponent",
+      "input_json": "{\"x\":1e3}",
+      "expected_error": true
+    },
+    {
+      "name": "minus_zero",
+      "input_json": "{\"x\":-0}",
+      "expected_error": true
+    },
+    {
+      "name": "leading_zero",
+      "input_json": "{\"x\":01}",
+      "expected_error": true
+    },
+    {
+      "name": "duplicate_key",
+      "input_json": "{\"x\":1,\"x\":2}",
+      "expected_error": true
+    },
+    {
+      "name": "lone_surrogate",
+      "input_json": "{\"x\":\"\\ud800\"}",
+      "expected_error": true
+    },
+    {
+      "name": "trailing",
+      "input_json": "{\"x\":1} {\"y\":2}",
+      "expected_error": true
+    },
+    {
+      "name": "nan",
+      "input_json": "{\"x\":NaN}",
+      "expected_error": true
+    }
+  ],
+  "assertions": []
+}

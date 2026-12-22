@@ -1,0 +1,30 @@
+{
+  "id": "VEC-001",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "Key sorting, nested objects",
+  "description": "Object keys sort by UTF-8 bytes at every level; input order is irrelevant.",
+  "cases": [
+    {
+      "name": "unsorted",
+      "input_json": "{\"b\":1,\"a\":{\"d\":4,\"c\":3},\"A\":2}",
+      "expected_canonical_hex": "7b2241223a322c2261223a7b2263223a332c2264223a347d2c2262223a317d",
+      "expected_canonical_utf8": "{\"A\":2,\"a\":{\"c\":3,\"d\":4},\"b\":1}",
+      "expected_sha256": "73206f8b2a6de09f830fbb18454b4d4d1334eb708ebd5e6944e714ea130a5327"
+    },
+    {
+      "name": "sorted",
+      "input_json": "{\"A\":2,\"a\":{\"c\":3,\"d\":4},\"b\":1}",
+      "expected_canonical_hex": "7b2241223a322c2261223a7b2263223a332c2264223a347d2c2262223a317d",
+      "expected_canonical_utf8": "{\"A\":2,\"a\":{\"c\":3,\"d\":4},\"b\":1}",
+      "expected_sha256": "73206f8b2a6de09f830fbb18454b4d4d1334eb708ebd5e6944e714ea130a5327"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "equal",
+      "left": "unsorted",
+      "right": "sorted"
+    }
+  ]
+}

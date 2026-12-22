@@ -1,0 +1,17 @@
+{
+  "id": "VEC-005",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "Arrays, empties, literals",
+  "description": "Array order is preserved; empty object/array, true, false, null.",
+  "cases": [
+    {
+      "name": "mixed",
+      "input_json": "{\"arr\":[3,1,2],\"empty_obj\":{},\"empty_arr\":[],\"t\":true,\"f\":false,\"n\":null}",
+      "expected_canonical_hex": "7b22617272223a5b332c312c325d2c22656d7074795f617272223a5b5d2c22656d7074795f6f626a223a7b7d2c2266223a66616c73652c226e223a6e756c6c2c2274223a747275657d",
+      "expected_canonical_utf8": "{\"arr\":[3,1,2],\"empty_arr\":[],\"empty_obj\":{},\"f\":false,\"n\":null,\"t\":true}",
+      "expected_sha256": "53a4905aa8ba6930d1f76fff8d1fb123d58b582fa10c69d66c292e04779ace40"
+    }
+  ],
+  "assertions": []
+}

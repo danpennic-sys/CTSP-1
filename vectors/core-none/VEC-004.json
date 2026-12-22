@@ -1,0 +1,17 @@
+{
+  "id": "VEC-004",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "Integers, arbitrary precision",
+  "description": "Integers keep their exact literal: zero, negatives, beyond 64-bit.",
+  "cases": [
+    {
+      "name": "ints",
+      "input_json": "{\"zero\":0,\"neg\":-17,\"big\":123456789012345678901234567890}",
+      "expected_canonical_hex": "7b22626967223a3132333435363738393031323334353637383930313233343536373839302c226e6567223a2d31372c227a65726f223a307d",
+      "expected_canonical_utf8": "{\"big\":123456789012345678901234567890,\"neg\":-17,\"zero\":0}",
+      "expected_sha256": "383bb5ee0a9095c8a5e7a3c4ded770ef7b3370925b4c55de2b0a44e02e0120bd"
+    }
+  ],
+  "assertions": []
+}

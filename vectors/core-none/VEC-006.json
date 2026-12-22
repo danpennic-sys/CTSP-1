@@ -1,0 +1,17 @@
+{
+  "id": "VEC-006",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "String escaping",
+  "description": "Quote and backslash escape; control chars use short escapes or \\u00xx lowercase; slash and non-ASCII are emitted raw as UTF-8.",
+  "cases": [
+    {
+      "name": "escapes",
+      "input_json": "{\"s\": \"a\\\"b\\\\c/d\\be\\tf\\ng\\fh\\r\\u0001\\u001fcafé\"}",
+      "expected_canonical_hex": "7b2273223a22615c22625c5c632f645c62655c74665c6e675c66685c725c75303030315c7530303166636166c3a9227d",
+      "expected_canonical_utf8": "{\"s\":\"a\\\"b\\\\c/d\\be\\tf\\ng\\fh\\r\\u0001\\u001fcafé\"}",
+      "expected_sha256": "073dddbb6e1aebfbbd82fd28d0be32c2f2327353691929ddeb7f7440dc0b5f17"
+    }
+  ],
+  "assertions": []
+}

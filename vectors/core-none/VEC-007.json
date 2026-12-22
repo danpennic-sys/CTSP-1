@@ -1,0 +1,17 @@
+{
+  "id": "VEC-007",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "Key order is UTF-8 byte order",
+  "description": "Keys sort by UTF-8 bytes (code point order), not locale, not UTF-16.",
+  "cases": [
+    {
+      "name": "keys",
+      "input_json": "{\"z\": 1, \"é\": 2, \"e\": 3, \"中\": 4, \"\": 5}",
+      "expected_canonical_hex": "7b22223a352c2265223a332c227a223a312c22c3a9223a322c22e4b8ad223a347d",
+      "expected_canonical_utf8": "{\"\":5,\"e\":3,\"z\":1,\"é\":2,\"中\":4}",
+      "expected_sha256": "cc1d4e80e86cc14ee4187be58d66fbb38287765e227a44334eb2ce310a23fc02"
+    }
+  ],
+  "assertions": []
+}

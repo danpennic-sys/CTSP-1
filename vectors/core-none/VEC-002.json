@@ -1,0 +1,30 @@
+{
+  "id": "VEC-002",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "Whitespace and escape spelling",
+  "description": "Input whitespace and \\u escapes do not survive; one canonical spelling.",
+  "cases": [
+    {
+      "name": "spaced",
+      "input_json": "{ \"x\" : [ 1 , 2 ] , \"y\" : \"a\\u0062c\" }",
+      "expected_canonical_hex": "7b2278223a5b312c325d2c2279223a22616263227d",
+      "expected_canonical_utf8": "{\"x\":[1,2],\"y\":\"abc\"}",
+      "expected_sha256": "4cea9ff8615c802887c581b162a6375c743d50c9094ce78a0d141d18d5703d7e"
+    },
+    {
+      "name": "tight",
+      "input_json": "{\"x\":[1,2],\"y\":\"abc\"}",
+      "expected_canonical_hex": "7b2278223a5b312c325d2c2279223a22616263227d",
+      "expected_canonical_utf8": "{\"x\":[1,2],\"y\":\"abc\"}",
+      "expected_sha256": "4cea9ff8615c802887c581b162a6375c743d50c9094ce78a0d141d18d5703d7e"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "equal",
+      "left": "spaced",
+      "right": "tight"
+    }
+  ]
+}

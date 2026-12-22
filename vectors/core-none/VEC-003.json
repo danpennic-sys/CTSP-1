@@ -1,0 +1,30 @@
+{
+  "id": "VEC-003",
+  "batch": "core-none",
+  "profile": "CORE-NONE",
+  "title": "Cafe composed vs decomposed",
+  "description": "CORE-NONE is byte-exact: U+00E9 and e+U+0301 are different strings with different canonical bytes and digests. No normalization, ever.",
+  "cases": [
+    {
+      "name": "composed",
+      "input_json": "{\"word\": \"café\"}",
+      "expected_canonical_hex": "7b22776f7264223a22636166c3a9227d",
+      "expected_canonical_utf8": "{\"word\":\"café\"}",
+      "expected_sha256": "53d99aaba44d80c5f8ae784bccd5927c817523d828b55e174b6b2d6a69aafd7b"
+    },
+    {
+      "name": "decomposed",
+      "input_json": "{\"word\": \"café\"}",
+      "expected_canonical_hex": "7b22776f7264223a2263616665cc81227d",
+      "expected_canonical_utf8": "{\"word\":\"café\"}",
+      "expected_sha256": "b9732f8a762686121d92aea96baa8aca2406f9d525f60a80cdc250a9979053a2"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "not_equal",
+      "left": "composed",
+      "right": "decomposed"
+    }
+  ]
+}
