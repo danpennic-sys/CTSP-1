@@ -1,0 +1,30 @@
+{
+  "id": "VEC-004",
+  "batch": "profile-nfc",
+  "profile": "PROFILE-NFC",
+  "title": "Ohm sign folds to Omega",
+  "description": "U+2126 has a canonical decomposition; NFC maps it to U+03A9.",
+  "cases": [
+    {
+      "name": "ohm",
+      "input_json": "{\"unit\": \"Ω\"}",
+      "expected_canonical_hex": "7b22756e6974223a22cea9227d",
+      "expected_canonical_utf8": "{\"unit\":\"Ω\"}",
+      "expected_sha256": "95a564a740a46a2f0503496e9194fd5e9b6b27bfad179f067b171905a046c257"
+    },
+    {
+      "name": "omega",
+      "input_json": "{\"unit\": \"Ω\"}",
+      "expected_canonical_hex": "7b22756e6974223a22cea9227d",
+      "expected_canonical_utf8": "{\"unit\":\"Ω\"}",
+      "expected_sha256": "95a564a740a46a2f0503496e9194fd5e9b6b27bfad179f067b171905a046c257"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "equal",
+      "left": "ohm",
+      "right": "omega"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "VEC-001",
+  "batch": "profile-nfc",
+  "profile": "PROFILE-NFC",
+  "title": "Cafe composed vs decomposed",
+  "description": "PROFILE-NFC normalizes first: U+00E9 and e+U+0301 collapse to the same canonical bytes. Same inputs as CORE-NONE VEC-003, opposite verdict.",
+  "cases": [
+    {
+      "name": "composed",
+      "input_json": "{\"word\": \"café\"}",
+      "expected_canonical_hex": "7b22776f7264223a22636166c3a9227d",
+      "expected_canonical_utf8": "{\"word\":\"café\"}",
+      "expected_sha256": "53d99aaba44d80c5f8ae784bccd5927c817523d828b55e174b6b2d6a69aafd7b"
+    },
+    {
+      "name": "decomposed",
+      "input_json": "{\"word\": \"café\"}",
+      "expected_canonical_hex": "7b22776f7264223a22636166c3a9227d",
+      "expected_canonical_utf8": "{\"word\":\"café\"}",
+      "expected_sha256": "53d99aaba44d80c5f8ae784bccd5927c817523d828b55e174b6b2d6a69aafd7b"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "equal",
+      "left": "composed",
+      "right": "decomposed"
+    }
+  ]
+}

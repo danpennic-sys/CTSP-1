@@ -1,0 +1,30 @@
+{
+  "id": "VEC-005",
+  "batch": "profile-nfc",
+  "profile": "PROFILE-NFC",
+  "title": "Hangul jamo compose",
+  "description": "Conjoining jamo U+1100 U+1161 compose to U+AC00 under NFC.",
+  "cases": [
+    {
+      "name": "jamo",
+      "input_json": "{\"syllable\": \"가\"}",
+      "expected_canonical_hex": "7b2273796c6c61626c65223a22eab080227d",
+      "expected_canonical_utf8": "{\"syllable\":\"가\"}",
+      "expected_sha256": "75a2d9dc6d829affc8817f9961f5b3c6396a4271c2b6ee29b9c2ddb42e7f1121"
+    },
+    {
+      "name": "composed",
+      "input_json": "{\"syllable\": \"가\"}",
+      "expected_canonical_hex": "7b2273796c6c61626c65223a22eab080227d",
+      "expected_canonical_utf8": "{\"syllable\":\"가\"}",
+      "expected_sha256": "75a2d9dc6d829affc8817f9961f5b3c6396a4271c2b6ee29b9c2ddb42e7f1121"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "equal",
+      "left": "jamo",
+      "right": "composed"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "VEC-006",
+  "batch": "profile-nfc",
+  "profile": "PROFILE-NFC",
+  "title": "Already-NFC input is unchanged",
+  "description": "NFC is idempotent and the rest of the core rules still apply: sorting, escaping, integers, array order.",
+  "cases": [
+    {
+      "name": "stable",
+      "input_json": "{\"b\": [3, 1], \"a\": \"café\", \"n\": -5}",
+      "expected_canonical_hex": "7b2261223a22636166c3a9222c2262223a5b332c315d2c226e223a2d357d",
+      "expected_canonical_utf8": "{\"a\":\"café\",\"b\":[3,1],\"n\":-5}",
+      "expected_sha256": "9e7da126a79889e1c015b75ecbceea47e92cc69e76fbb7c7bf30c4baa3d54af8"
+    }
+  ],
+  "assertions": []
+}

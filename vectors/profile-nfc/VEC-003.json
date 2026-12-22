@@ -1,0 +1,30 @@
+{
+  "id": "VEC-003",
+  "batch": "profile-nfc",
+  "profile": "PROFILE-NFC",
+  "title": "Angstrom sign folds to A-ring",
+  "description": "U+212B has a canonical decomposition; NFC maps it to U+00C5.",
+  "cases": [
+    {
+      "name": "angstrom",
+      "input_json": "{\"unit\": \"Å\"}",
+      "expected_canonical_hex": "7b22756e6974223a22c385227d",
+      "expected_canonical_utf8": "{\"unit\":\"Å\"}",
+      "expected_sha256": "08eb5b93c008738e0af881f0227f44b24ddb73bb7c3c12b74a4dcd9e0e8683bb"
+    },
+    {
+      "name": "a_ring",
+      "input_json": "{\"unit\": \"Å\"}",
+      "expected_canonical_hex": "7b22756e6974223a22c385227d",
+      "expected_canonical_utf8": "{\"unit\":\"Å\"}",
+      "expected_sha256": "08eb5b93c008738e0af881f0227f44b24ddb73bb7c3c12b74a4dcd9e0e8683bb"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "equal",
+      "left": "angstrom",
+      "right": "a_ring"
+    }
+  ]
+}

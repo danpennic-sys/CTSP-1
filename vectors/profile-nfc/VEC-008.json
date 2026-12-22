@@ -1,0 +1,25 @@
+{
+  "id": "VEC-008",
+  "batch": "profile-nfc",
+  "profile": "PROFILE-NFC",
+  "title": "Rejections under NFC",
+  "description": "Core rejections still apply, and keys that become duplicates only after NFC normalization are rejected, never merged.",
+  "cases": [
+    {
+      "name": "duplicate_after_nfc",
+      "input_json": "{\"café\": 1, \"café\": 2}",
+      "expected_error": true
+    },
+    {
+      "name": "float",
+      "input_json": "{\"x\":2.0}",
+      "expected_error": true
+    },
+    {
+      "name": "duplicate_key",
+      "input_json": "{\"x\":1,\"x\":2}",
+      "expected_error": true
+    }
+  ],
+  "assertions": []
+}

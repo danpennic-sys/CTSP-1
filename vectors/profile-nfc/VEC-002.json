@@ -1,0 +1,30 @@
+{
+  "id": "VEC-002",
+  "batch": "profile-nfc",
+  "profile": "PROFILE-NFC",
+  "title": "Keys normalized before sorting",
+  "description": "Object keys are NFC-normalized, then sorted by UTF-8 bytes.",
+  "cases": [
+    {
+      "name": "decomposed_key",
+      "input_json": "{\"café\": 1, \"cafe\": 2}",
+      "expected_canonical_hex": "7b2263616665223a322c22636166c3a9223a317d",
+      "expected_canonical_utf8": "{\"cafe\":2,\"café\":1}",
+      "expected_sha256": "76a691177602d67f10461bfb9a4f9cde10c2b2fed1e4e1536d27c8e3ba963191"
+    },
+    {
+      "name": "composed_key",
+      "input_json": "{\"café\": 1, \"cafe\": 2}",
+      "expected_canonical_hex": "7b2263616665223a322c22636166c3a9223a317d",
+      "expected_canonical_utf8": "{\"cafe\":2,\"café\":1}",
+      "expected_sha256": "76a691177602d67f10461bfb9a4f9cde10c2b2fed1e4e1536d27c8e3ba963191"
+    }
+  ],
+  "assertions": [
+    {
+      "type": "equal",
+      "left": "decomposed_key",
+      "right": "composed_key"
+    }
+  ]
+}
